@@ -1,0 +1,256 @@
+:root {
+  --color-background: #0b1217;
+  --color-surface: #18242b;
+  --color-surface-raised: #22323a;
+  --color-heading: #f3f7f6;
+  --color-text: #b9c9cd;
+  --color-accent: #4dd8c4;
+  --color-accent-hover: #7ae7d7;
+  --color-on-accent: #071a18;
+  --color-border: #718792;
+  --color-error: #ff9b94;
+  --color-gold: #e9b96e;
+  --color-pill-passed: #1f3b3e;
+  --color-pill-failed: #343338;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Barlow", sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 30px;
+  border-radius: 15px;
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  margin: 50px auto;
+}
+
+header::before {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin-bottom: 16px;
+  margin-top: 30px;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+header {
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+h1 {
+  color: var(--color-heading);
+}
+
+.introduction {
+  letter-spacing: 0.4px;
+}
+
+form {
+  display: grid;
+  gap: 15px;
+}
+
+.registration-input,
+.submit-button {
+  font-family: inherit;
+}
+
+.registration-input-label {
+  font-weight: bold;
+}
+
+.registration-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  background: var(--color-surface-raised);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  color: var(--color-heading);
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.registration-input::placeholder {
+  color: var(--color-text);
+  font-weight: normal;
+  font-size: 1rem;
+  opacity: 0.8;
+  text-transform: none;
+}
+
+.submit-button {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 15px 0;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: none;
+  transition: transform 200ms ease;
+
+  &:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1.5px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.output {
+  border-top: 1px solid var(--color-border);
+  margin-top: 20px;
+  padding-top: 5px;
+}
+
+h2 {
+  color: var(--color-heading);
+}
+
+.vehicle-results-card {
+  background: var(--color-surface-raised);
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.vehicle-results-card dd {
+  margin: 0;
+  font-weight: bold;
+  color: var(--color-heading);
+  margin-top: 5px;
+  font-size: 1.15rem;
+}
+
+.mot-tests {
+  padding-inline-start: 0;
+  letter-spacing: 0.5px;
+}
+
+.mot-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--color-border);
+  padding: 10px 0;
+  align-items: baseline;
+}
+
+.mot-test-date {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.mot-status {
+  justify-self: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.mot-status--passed {
+  background: var(--color-pill-passed);
+  color: var(--color-accent);
+}
+
+.mot-status--failed {
+  background: var(--color-pill-failed);
+  color: var(--color-error);
+}
+
+.mot-odometer {
+  justify-self: end;
+}
+
+.recall-status a {
+  color: var(--color-accent);
+}
+
+@media (max-width: 650px) {
+  .vehicle-results-card dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .vehicle-detail:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 500px) {
+  .vehicle-results-card dl {
+    grid-template-columns: 1fr;
+  }
+
+  .mot-result {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 6px;
+  }
+
+  .mot-result > p {
+    margin: 0;
+  }
+
+  .mot-result > .mot-status {
+    grid-column: 2;
+    justify-self: end;
+    transform: translateY(20px);
+  }
+
+  .mot-odometer {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    padding-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    &:active {
+      transform: none;
+    }
+  }
+}

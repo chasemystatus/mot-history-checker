@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="src/styles.css" rel="stylesheet" />
+    <title>MOT History Checker</title>
+  </head>
+  <body>
+    <header>
+      <h1>MOT History Checker</h1>
+      <p class="introduction">
+        Enter a registration number to view a vehicle's recent recorded MOT
+        tests.
+      </p>
+    </header>
+    <main>
+      <form id="mot-check-form">
+        <label for="registration-input" class="registration-input-label"
+          >Registration number</label
+        >
+        <input
+          id="registration-input"
+          class="registration-input"
+          name="registration"
+          type="text"
+          placeholder="For example, AB12 CDE"
+          required
+        />
+        <button class="submit-button" type="submit">Check MOT history</button>
+      </form>
+      <p id="status" role="status"></p>
+      <section class="output" id="output" hidden>
+        <h2>Vehicle Details</h2>
+        <div class="vehicle-results-card">
+          <dl>
+            <div class="vehicle-detail">
+              <dt>Registration number</dt>
+              <dd id="vehicle-registration"></dd>
+            </div>
+            <div class="vehicle-detail">
+              <dt>Make</dt>
+              <dd id="vehicle-make"></dd>
+            </div>
+            <div class="vehicle-detail">
+              <dt>Model</dt>
+              <dd id="vehicle-model"></dd>
+            </div>
+          </dl>
+        </div>
+        <p id="recall-status" class="recall-status" hidden>
+          The DVSA reports an outstanding safety recall for this vehicle.
+          <a href="https://www.gov.uk/check-vehicle-recall"
+            >Check the details on GOV.UK.</a
+          >
+        </p>
+        <h2>Recent MOT tests</h2>
+        <ul class="mot-tests" id="mot-tests"></ul>
+        <p id="no-tests" hidden>
+          No recorded MOT tests found for this vehicle.
+        </p>
+      </section>
+    </main>
+    <script src="src/script.js"></script>
+  </body>
+</html>

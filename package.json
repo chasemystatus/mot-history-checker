@@ -1,0 +1,12 @@
+{
+  "name": "mot-history-desk",
+  "version": "1.0.0",
+  "description": "A UK MOT history checker with a Netlify function for vehicle data",
+  "private": true,
+  "author": "Hayley Walden",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.11"
+  }
+}
